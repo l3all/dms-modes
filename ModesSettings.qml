@@ -3,6 +3,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 import "ModesLogic.js" as Logic
 
 PluginSettings {
@@ -172,7 +173,7 @@ PluginSettings {
                         width: parent.width
                         height: Theme.iconSize + Theme.spacingL
 
-                        DankIcon {
+                        DIcon {
                             id: headerIcon
                             name: card.mode.icon
                             size: Theme.iconSize
@@ -221,19 +222,19 @@ PluginSettings {
                             anchors.verticalCenter: parent.verticalCenter
                             spacing: Theme.spacingXS
 
-                            DankActionButton {
+                            DActionButton {
                                 iconName: "arrow_upward"
                                 tooltipText: "Higher priority"
                                 visible: card.index > 0
                                 onClicked: root.moveMode(card.mode.id, -1)
                             }
-                            DankActionButton {
+                            DActionButton {
                                 iconName: "arrow_downward"
                                 tooltipText: "Lower priority"
                                 visible: card.index < root.modes.length - 1
                                 onClicked: root.moveMode(card.mode.id, 1)
                             }
-                            DankActionButton {
+                            DActionButton {
                                 iconName: card.expanded ? "expand_less" : "expand_more"
                                 onClicked: root.expandedId = card.expanded ? "" : card.mode.id
                             }
@@ -250,7 +251,7 @@ PluginSettings {
                             width: parent.width
                             spacing: Theme.spacingM
 
-                            DankTextField {
+                            DTextField {
                                 width: (parent.width - Theme.spacingM) * 0.6
                                 labelText: "Name"
                                 text: card.mode.name
@@ -260,7 +261,7 @@ PluginSettings {
                                 }
                             }
 
-                            DankTextField {
+                            DTextField {
                                 width: (parent.width - Theme.spacingM) * 0.4
                                 labelText: "Icon (Material Symbols)"
                                 leftIconName: text || "help"
@@ -274,7 +275,7 @@ PluginSettings {
 
                         SectionLabel { text: "Schedule" }
 
-                        DankToggle {
+                        DToggle {
                             width: parent.width
                             text: "Turn on automatically"
                             description: "Activate during the chosen days and times"
@@ -331,7 +332,7 @@ PluginSettings {
                                 width: parent.width
                                 spacing: Theme.spacingM
 
-                                DankTextField {
+                                DTextField {
                                     width: (parent.width - Theme.spacingM) / 2
                                     labelText: "Start (HH:MM)"
                                     placeholderText: "22:00"
@@ -344,7 +345,7 @@ PluginSettings {
                                     }
                                 }
 
-                                DankTextField {
+                                DTextField {
                                     width: (parent.width - Theme.spacingM) / 2
                                     labelText: "End (HH:MM)"
                                     placeholderText: "07:00"
@@ -369,7 +370,7 @@ PluginSettings {
 
                         SectionLabel { text: "While this mode is on" }
 
-                        DankToggle {
+                        DToggle {
                             width: parent.width
                             text: "Silence notifications"
                             description: "Turn on Do Not Disturb"
@@ -377,7 +378,7 @@ PluginSettings {
                             onToggled: checked => root.updateEffect(card.mode.id, "dnd", checked)
                         }
 
-                        DankToggle {
+                        DToggle {
                             width: parent.width
                             text: "Keep awake"
                             description: "Inhibit idle, screen lock and suspend"
@@ -385,7 +386,7 @@ PluginSettings {
                             onToggled: checked => root.updateEffect(card.mode.id, "idleInhibit", checked)
                         }
 
-                        DankToggle {
+                        DToggle {
                             width: parent.width
                             text: "Mute audio"
                             description: "Mute the default output device"
@@ -393,7 +394,7 @@ PluginSettings {
                             onToggled: checked => root.updateEffect(card.mode.id, "mute", checked)
                         }
 
-                        DankDropdown {
+                        DDropdown {
                             readonly property var deviceOpts: root.deviceOptions(AudioService.typedSinks, card.mode.effects.audioOutput)
                             width: parent.width
                             text: "Audio output"
@@ -403,7 +404,7 @@ PluginSettings {
                             onValueChanged: value => root.updateEffect(card.mode.id, "audioOutput", root.valueFor(deviceOpts, value))
                         }
 
-                        DankDropdown {
+                        DDropdown {
                             readonly property var deviceOpts: root.deviceOptions(AudioService.typedSources, card.mode.effects.audioInput)
                             width: parent.width
                             text: "Audio input"
@@ -413,7 +414,7 @@ PluginSettings {
                             onValueChanged: value => root.updateEffect(card.mode.id, "audioInput", root.valueFor(deviceOpts, value))
                         }
 
-                        DankDropdown {
+                        DDropdown {
                             width: parent.width
                             text: "Theme"
                             options: root.themeOptions.map(o => o.label)
@@ -421,7 +422,7 @@ PluginSettings {
                             onValueChanged: value => root.updateEffect(card.mode.id, "theme", root.valueFor(root.themeOptions, value))
                         }
 
-                        DankDropdown {
+                        DDropdown {
                             width: parent.width
                             text: "Night light"
                             options: root.nightLightOptions.map(o => o.label)
@@ -429,7 +430,7 @@ PluginSettings {
                             onValueChanged: value => root.updateEffect(card.mode.id, "nightLight", root.valueFor(root.nightLightOptions, value))
                         }
 
-                        DankDropdown {
+                        DDropdown {
                             width: parent.width
                             text: "Power profile"
                             options: root.powerOptions.map(o => o.label)
@@ -439,7 +440,7 @@ PluginSettings {
 
                         SectionLabel { text: "Commands" }
 
-                        DankTextField {
+                        DTextField {
                             width: parent.width
                             labelText: "Run when mode turns on"
                             placeholderText: "e.g. playerctl pause"
@@ -450,7 +451,7 @@ PluginSettings {
                             }
                         }
 
-                        DankTextField {
+                        DTextField {
                             width: parent.width
                             labelText: "Run when mode turns off"
                             placeholderText: "e.g. notify-send 'Welcome back'"
@@ -461,7 +462,7 @@ PluginSettings {
                             }
                         }
 
-                        DankButton {
+                        DButton {
                             text: "Delete mode"
                             iconName: "delete"
                             backgroundColor: Theme.surfaceContainerHighest
@@ -477,13 +478,13 @@ PluginSettings {
     Row {
         spacing: Theme.spacingM
 
-        DankButton {
+        DButton {
             text: "Add mode"
             iconName: "add"
             onClicked: root.addMode()
         }
 
-        DankButton {
+        DButton {
             text: "Reset to defaults"
             iconName: "restart_alt"
             backgroundColor: Theme.surfaceContainerHighest

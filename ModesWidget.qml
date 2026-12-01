@@ -3,6 +3,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 import "ModesLogic.js" as Logic
 
 PluginComponent {
@@ -143,7 +144,7 @@ PluginComponent {
         Row {
             spacing: Theme.spacingXS
 
-            DankIcon {
+            DIcon {
                 name: root.primaryMode ? root.primaryMode.icon : root.pluginIcon
                 filled: !root.primaryMode
                 size: root.iconSize
@@ -166,7 +167,7 @@ PluginComponent {
         Column {
             spacing: Theme.spacingXS
 
-            DankIcon {
+            DIcon {
                 name: root.primaryMode ? root.primaryMode.icon : root.pluginIcon
                 filled: !root.primaryMode
                 size: root.iconSize
@@ -207,7 +208,7 @@ PluginComponent {
                         color: Theme.surfaceVariantText
                     }
 
-                    DankButtonGroup {
+                    DButtonGroup {
                         id: durationGroup
                         readonly property var durations: [0, 30, 60, 120]
                         model: ["Until off", "30 min", "1 hr", "2 hr"]
@@ -234,7 +235,7 @@ PluginComponent {
                     }
                 }
 
-                DankButton {
+                DButton {
                     visible: root.anyActive
                     width: parent.width
                     text: "Turn off all modes"
@@ -270,7 +271,7 @@ PluginComponent {
             anchors.verticalCenter: parent.verticalCenter
             color: row.on ? Theme.primary : Theme.surfaceContainerHighest
 
-            DankIcon {
+            DIcon {
                 anchors.centerIn: parent
                 name: row.mode.icon
                 size: Theme.iconSize - Theme.spacingXXS
@@ -313,7 +314,7 @@ PluginComponent {
             onClicked: row.host.toggleMode(row.mode.id)
         }
 
-        DankToggle {
+        DToggle {
             id: toggle
             anchors.right: parent.right
             anchors.rightMargin: Theme.spacingM
@@ -337,7 +338,7 @@ PluginComponent {
             anchors.verticalCenter: parent.verticalCenter
             spacing: Theme.spacingXS
 
-            DankIcon {
+            DIcon {
                 name: "settings"
                 size: Theme.iconSizeSmall
                 color: Theme.primary
